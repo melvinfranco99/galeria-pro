@@ -1,0 +1,8 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/s_move" android:icon="@drawable/ic_move" android:title="Mover a álbum" app:showAsAction="always"/>
+    <item android:id="@+id/s_copy" android:icon="@drawable/ic_copy" android:title="Copiar a álbum" app:showAsAction="always"/>
+    <item android:id="@+id/s_share" android:icon="@drawable/ic_share" android:title="Compartir" app:showAsAction="ifRoom"/>
+    <item android:id="@+id/s_delete" android:icon="@drawable/ic_delete" android:title="Eliminar" app:showAsAction="ifRoom"/>
+    <item android:id="@+id/s_merge" android:icon="@drawable/ic_merge" android:title="Unir vídeos seleccionados" app:showAsAction="never"/>
+    <item android:id="@+id/s_all" android:title="Seleccionar todo" app:showAsAction="never"/>
+</menu>

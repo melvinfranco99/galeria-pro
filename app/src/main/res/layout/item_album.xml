@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="vertical" android:padding="6dp"
+    android:background="?attr/selectableItemBackground">
+    <com.melvin.galeria.SquareFrame android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/round_surface">
+        <ImageView android:id="@+id/placeholder" android:layout_width="48dp" android:layout_height="48dp"
+            android:layout_gravity="center" android:alpha="0.5" app:tint="@color/accent"/>
+        <com.google.android.material.imageview.ShapeableImageView android:id="@+id/img"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:scaleType="centerCrop" 
+            app:shapeAppearanceOverlay="@style/Round16"/>
+    </com.melvin.galeria.SquareFrame>
+    <TextView android:id="@+id/name" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginTop="6dp" android:textColor="@color/text" android:textSize="14sp"
+        android:textStyle="bold" android:singleLine="true" android:ellipsize="end"/>
+    <TextView android:id="@+id/sub" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:textColor="@color/text2" android:textSize="12sp" android:singleLine="true" android:ellipsize="middle"/>
+</LinearLayout>

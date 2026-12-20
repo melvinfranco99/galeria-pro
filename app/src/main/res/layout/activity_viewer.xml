@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:background="#000000">
+    <androidx.viewpager2.widget.ViewPager2 android:id="@+id/pager"
+        android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar"
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        android:background="#88000000" app:titleTextColor="#FFFFFF" app:subtitleTextColor="#CCFFFFFF"
+        app:navigationIcon="@drawable/ic_back" app:navigationIconTint="#FFFFFF"/>
+    <LinearLayout android:id="@+id/bottom" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_gravity="bottom" android:background="#88000000" android:orientation="horizontal"
+        android:gravity="center" android:paddingVertical="4dp">
+        <com.google.android.material.button.MaterialButton android:id="@+id/bShare" style="@style/ToolBtn"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Compartir" app:icon="@drawable/ic_share"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/bEdit" style="@style/ToolBtn"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Editar" app:icon="@drawable/ic_edit"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/bMove" style="@style/ToolBtn"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Mover" app:icon="@drawable/ic_move"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/bCopy" style="@style/ToolBtn"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Copiar" app:icon="@drawable/ic_copy"/>
+        <com.google.android.material.button.MaterialButton android:id="@+id/bDelete" style="@style/ToolBtn"
+            android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="Borrar" app:icon="@drawable/ic_delete"/>
+    </LinearLayout>
+</FrameLayout>

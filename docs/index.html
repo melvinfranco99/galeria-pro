@@ -1,0 +1,197 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Galería Pro — Organiza y edita tus archivos en Android</title>
+<meta name="description" content="Organiza imágenes, vídeos y audios por álbumes y edita fotos y vídeos en Android. Sin anuncios, sin rastreo y sin conexión. Descarga Galería Pro.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='11' fill='%236352df'/%3E%3Ccircle cx='14' cy='13' r='4' fill='white'/%3E%3Cpath d='M6 30L15 20L20 25L27 15L35 30Z' fill='white'/%3E%3C/svg%3E">
+<script>
+const systemTheme=matchMedia('(prefers-color-scheme: dark)');
+let preference;
+try{preference=localStorage.getItem('tema')}catch{}
+function applyTheme(){
+ document.documentElement.dataset.theme=preference || (systemTheme.matches?'dark':'light');
+}
+applyTheme();
+systemTheme.addEventListener('change',applyTheme);
+</script>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--bg:#fcfbff;--ink:#191732;--muted:#56576e;--accent:#604cda;--soft:#eeeaff;--line:#e4e1f1;--panel:white;--glow:#ded6ff}
+[data-theme=dark]{color-scheme:dark;--bg:#100f1c;--ink:#faf8ff;--muted:#bfbed4;--accent:#b4a5ff;--soft:#302952;--line:#332f49;--panel:#1b192c;--glow:#3c2b79}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 system-ui,sans-serif}
+a{color:inherit;text-decoration:none}
+a:hover,summary:hover{color:var(--accent)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:5px}
+.wrap{width:min(89%,1120px);margin:auto}
+header,footer{border-block-end:1px solid var(--line)}
+.bar,.brand,nav,.cta,.trust,.tag{display:flex;align-items:center}
+.bar{justify-content:space-between;padding:18px 0;gap:14px;flex-wrap:wrap}
+.brand{font-size:21px;font-weight:800;letter-spacing:-.8px;gap:10px}
+nav{display:none}
+svg{display:block}
+.i{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.85;stroke-linecap:round;stroke-linejoin:round;flex:none}
+button{color:inherit;border:1px solid var(--line);border-radius:50%;background:var(--panel);padding:11px;cursor:pointer}
+button:hover{background:var(--soft)}
+[data-theme=light] .sun,[data-theme=dark] .moon{display:none}
+.hero{background:radial-gradient(ellipse 66% 40% at 50% 77%,var(--glow),transparent);overflow:hidden}
+.intro{text-align:center;padding:54px 0 30px}
+.tag,.label{color:var(--accent);font-weight:750;font-size:13px;letter-spacing:1.4px;text-transform:uppercase}
+.tag{display:inline-flex;gap:8px;letter-spacing:.1px;text-transform:none;background:var(--soft);border-radius:30px;padding:6px 13px}
+h1,h2,h3,p{margin:0}
+h1{font-size:clamp(43px,11vw,86px);letter-spacing:-.065em;line-height:1.03;margin:22px 0}
+h1 span{color:var(--accent)}
+p,li,footer{color:var(--muted)}
+.lead{font-size:clamp(17px,2vw,20px);max-width:490px;margin:auto;line-height:1.55}
+.cta{width:fit-content;margin:30px auto 10px;background:#604bdd;color:white;font-weight:700;gap:12px;border-radius:15px;padding:16px 27px;box-shadow:0 10px 24px #5740da38}
+.cta:hover{background:#4f38ca;color:white}
+small{font-size:14px;color:var(--muted)}
+.trust{gap:9px 16px;justify-content:center;flex-wrap:wrap;margin-top:27px;font-size:13px;font-weight:600}
+.trust span{display:flex;align-items:center;gap:5px}
+.trust .i{color:var(--accent);width:17px}
+.art{width:min(110%,500px);margin:18px auto 0;position:relative;left:50%;transform:translateX(-50%)}
+section[id]{padding:65px 0;border-top:1px solid var(--line)}
+h2{font-size:clamp(31px,4vw,47px);letter-spacing:-.05em;line-height:1.14;margin:10px 0 30px}
+.grid{display:grid;gap:17px}
+article{padding:26px;background:var(--panel);border:1px solid var(--line);border-radius:22px}
+article .i{width:46px;height:46px;padding:11px;border-radius:14px;background:var(--soft);color:var(--accent)}
+h3{font-size:20px;letter-spacing:-.55px;margin:17px 0 8px}
+.split{display:grid;gap:18px}
+.formats p{display:flex;flex-wrap:wrap;gap:7px}
+.formats span{background:var(--soft);color:var(--accent);padding:5px 11px;font-weight:700;font-size:14px;border-radius:8px}
+.formats h3:first-child{margin-top:0}
+#instalar{background:var(--panel)}
+ol{margin:0;padding-left:23px}
+li{padding:0 0 15px 7px}
+li::marker{font-weight:bold;color:var(--accent)}
+strong,summary{color:var(--ink)}
+details{border-bottom:1px solid var(--line);padding:19px 0}
+summary{cursor:pointer;font-weight:650;display:flex;justify-content:space-between;gap:20px;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary:after{content:'+';color:var(--accent);font-size:24px;line-height:1}
+details[open] summary:after{content:'−'}
+details p{padding:13px 30px 0 0}
+footer .bar{padding:30px 0;font-weight:600;font-size:14px}
+@media(min-width:740px){
+nav{display:flex;gap:26px;font-size:14px;font-weight:600;color:var(--muted);margin-left:auto;margin-right:20px}
+.hero{background:radial-gradient(ellipse 42% 65% at 75% 51%,var(--glow),transparent)}
+.intro{display:grid;grid-template-columns:52% 48%;align-items:center;text-align:left;padding:38px 0}
+h1{font-size:min(6.6vw,86px)}
+.art{margin:0;width:105%;max-width:550px}
+.lead,.cta{margin-left:0}
+.trust{justify-content:flex-start}
+.grid{grid-template-columns:repeat(2,1fr)}
+.split{grid-template-columns:40% 1fr;gap:8%}
+section[id]{padding:82px 0}
+}
+@media(min-width:1000px){.grid{grid-template-columns:repeat(3,1fr)}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" aria-hidden="true" style="position:absolute">
+<defs>
+<path id="download" d="M12 3v12m-5-5 5 5 5-5M4 15v4a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-4"/>
+<path id="check" d="m4 12 5 5L20 6"/>
+<path id="folder" d="M3 19V5q0-1 1-1h6l2 3h8q1 0 1 1v11q0 1-1 1H4q-1 0-1-1ZM3 10h18"/>
+</defs></svg>
+<header><div class="wrap bar">
+<a class="brand" href="#inicio"><svg width="38" height="38" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="11" fill="#6352df"/><circle cx="14" cy="13" r="4" fill="white"/><path d="M6 30 15 20 20 25 27 15 35 30Z" fill="white"/></svg>Galería Pro</a>
+<nav aria-label="Principal"><a href="#funciones">Funciones</a><a href="#formatos">Formatos</a><a href="#instalar">Instalación</a><a href="#faq">Preguntas</a></nav>
+<button id="theme" type="button" aria-label="Modo oscuro" aria-pressed="false" title="Cambiar tema">
+<svg class="i moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 14A9 9 0 0 1 10 3a9 9 0 1 0 11 11Z"/></svg>
+<svg class="i sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1 1m12 12 1 1M5 19l1-1M18 6l1-1"/></svg>
+</button></div></header>
+<main id="inicio">
+<div class="hero"><div class="wrap intro">
+<div><div class="tag"><svg width="19" height="19" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M2 18a10 10 0 0 1 20 0Z"/><path d="m5 4 4 6m10-6-4 6" stroke="currentColor" stroke-width="1.7"/><g fill="var(--soft)"><circle cx="7" cy="14" r="1.2"/><circle cx="17" cy="14" r="1.2"/></g></svg>Para Android</div>
+<h1>Tu galería,<br><span>a tu manera.</span></h1>
+<p class="lead">Organiza tus imágenes, vídeos y audios por álbumes. Edita fotos y vídeos sin salir de la galería, incluso sin conexión.</p>
+<a class="cta" href="galeria-pro.apk" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#download"/></svg>Descargar APK</a>
+<small>Android 7.0 o superior</small>
+<div class="trust"><span><svg class="i" viewBox="0 0 24 24"><use href="#check"/></svg>Sin anuncios</span><span><svg class="i" viewBox="0 0 24 24"><use href="#check"/></svg>Sin rastreo</span><span><svg class="i" viewBox="0 0 24 24"><use href="#check"/></svg>Sin conexión</span></div></div>
+<svg class="art" viewBox="0 0 520 580" role="img" aria-label="Vista de Galería Pro con las pestañas Imágenes, Vídeos y Audios y una cuadrícula de paisajes ilustrados">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#6851be"/><stop offset="1" stop-color="#ffad98"/></linearGradient>
+<linearGradient id="sea" x2=".4" y2="1"><stop stop-color="#16719b"/><stop offset="1" stop-color="#67ecd3"/></linearGradient>
+<linearGradient id="sand" x2="0" y2="1"><stop stop-color="#ffdb8d"/><stop offset="1" stop-color="#ed6944"/></linearGradient>
+<filter id="shadow" x="-60%" y="-40%" width="220%" height="200%"><feDropShadow dx="3" dy="14" stdDeviation="13" flood-color="#211449" flood-opacity=".24"/></filter>
+<clipPath id="tile"><rect width="80" height="84" rx="8"/></clipPath>
+<g id="peak" clip-path="url(#tile)"><rect width="80" height="84" fill="url(#sky)"/><circle cx="54" cy="33" r="15" fill="#ffddae"/><path fill="#655598" d="M0 64 26 24 50 55 65 43 80 64V84H0"/><path fill="#ffe4dc" d="M12 45 26 24 42 45 27 37 25 43 21 38Z"/><path fill="#272858" d="M0 50 33 69 80 47V84H0"/></g>
+<g id="beach" clip-path="url(#tile)"><rect width="80" height="84" fill="url(#sea)"/><path fill="#fff1ce" stroke="#c1fff4" stroke-width="5" d="M-5 19Q20 56 46 56T85 32V90H-5"/><path fill="#155d52" d="M0 0Q28 9 17 18L9 16 15 31 0 26M80 84H43Q47 67 61 74L59 62 80 55"/><path fill="white" d="m37 30 5-12 2 13Z"/></g>
+<g id="dune" clip-path="url(#tile)"><rect width="80" height="84" fill="url(#sand)"/><circle cx="26" cy="25" r="14" fill="#fff3ba"/><path fill="#dc5038" d="M0 61Q48 28 80 42V84H0"/><path fill="#ffab61" d="M0 42Q28 43 80 75V84H0"/><path fill="#8f3442" d="M0 84Q20 66 80 55V84"/></g>
+<g id="lake" clip-path="url(#tile)"><rect width="80" height="84" fill="#97dfff"/><path fill="#43809c" d="M0 54 18 17 40 44 59 12 80 45V60H0"/><path fill="#f3faff" d="m9 35 9-18 12 15-12-5Zm39-5 11-18 12 19-12-7Z"/><path fill="#195853" d="M0 33 42 54 80 34V84H0"/><path fill="url(#sea)" d="M0 56H80V84H0"/><path stroke="white" d="M25 61h26m-8 7h17M8 73h22"/></g>
+<g id="flower"><path id="petal" fill="#ffb5d2" d="M0 0C-35-32 19-42 0 0"/><use href="#petal" transform="rotate(60)"/><use href="#petal" transform="rotate(120)"/><use href="#petal" transform="rotate(180)"/><use href="#petal" transform="rotate(240)"/><use href="#petal" transform="rotate(300)"/><circle r="7" fill="#ffb334"/></g>
+<g id="blooms" clip-path="url(#tile)"><rect width="80" height="84" fill="#245549"/><use href="#flower" x="6" y="12"/><use href="#flower" x="56" y="30"/><use href="#flower" x="23" y="72"/><use href="#flower" x="79" y="86"/></g>
+<g id="city" clip-path="url(#tile)"><rect width="80" height="84" fill="url(#sky)"/><path fill="#33265d" d="M0 84V36H14V55H24V22H34V9H36V22H43V61H55V42H72V28H80V84"/><path stroke="#ffbf86" stroke-width="4" stroke-dasharray="3 5" d="M6 43v32m24-46v42m7-42v30m24-10v28m6-29v18"/></g>
+</defs>
+<g fill="none" stroke="var(--accent)" opacity=".2"><circle cx="260" cy="290" r="229"/><circle cx="260" cy="290" r="204"/></g>
+<g transform="rotate(6 260 290)" filter="url(#shadow)">
+<rect x="115" y="26" width="290" height="526" rx="43" fill="#161426" stroke="#534f6a" stroke-width="3"/>
+<rect x="124" y="35" width="272" height="508" rx="35" fill="#fff"/>
+<circle cx="260" cy="50" r="6" fill="#19182a"/>
+<g fill="#211e34" font-family="system-ui,sans-serif" font-weight="700">
+<text x="149" y="57" font-size="11">9:41</text><path d="M337 56h11V46ZM354 48h16v8h-16Z"/>
+<text x="140" y="97" font-size="22">Galería Pro</text>
+<g stroke="#211e34" stroke-width="2" fill="none"><circle cx="344" cy="89" r="7"/><path d="m349 94 6 6M372 81v17" stroke-dasharray="3 3"/></g>
+<rect x="137" y="114" width="90" height="31" rx="15" fill="#6451df"/>
+<g font-size="12" text-anchor="middle"><text x="182" y="134" fill="white">Imágenes</text><text x="267" y="134">Vídeos</text><text x="348" y="134">Audios</text></g>
+<text x="137" y="174" font-size="15">Recientes</text>
+<g transform="translate(136 186)">
+<use href="#lake"/><use href="#dune" x="84"/><use href="#blooms" x="168"/>
+<use href="#city" y="88"/><use href="#beach" x="84" y="88"/><use href="#peak" x="168" y="88"/>
+<g transform="translate(0 176)" clip-path="url(#tile)"><rect width="80" height="84" fill="#f7b8a0"/><path fill="#fff0d6" d="M0 26 80 0V84H0"/><path fill="#376fa8" d="M24 84V50a16 16 0 0 1 32 0V84"/></g>
+<g transform="translate(84 176)" clip-path="url(#tile)"><rect width="80" height="84" fill="#b9e8e3"/><circle cx="58" cy="23" r="14" fill="#fffada"/><path fill="#92bf64" d="M0 30Q46 44 80 74V84H0"/><path fill="#32755c" d="M0 84Q35 41 80 39V84"/></g>
+<g transform="translate(168 176)" clip-path="url(#tile)"><rect width="80" height="84" fill="#242451"/><circle cx="43" cy="38" r="22" fill="#ffca95"/><path fill="#bc5797" d="M0 51H80V84H0"/><path stroke="#ffcf96" stroke-width="3" d="M23 56h40m-33 6h25m-19 6h13"/></g>
+</g>
+<g font-size="11" text-anchor="middle"><text x="173" y="514" fill="#604bdd">Fotos</text><text x="260" y="514">Álbumes</text><text x="347" y="514">Editor</text></g>
+<g fill="none" stroke-width="2" stroke="#39374c"><use href="#folder" x="248" y="471"/><path d="M347 492q-18-12-8-17 5-2 8 3 4-5 8-3 10 5-8 17Z"/></g>
+<rect x="163" y="475" width="20" height="17" rx="4" fill="#604bdd"/><path fill="white" d="m165 489 5-7 4 4 3-5 4 8Z"/>
+<rect x="218" y="533" width="84" height="4" rx="2"/></g></g>
+<g filter="url(#shadow)">
+<g transform="translate(55 129) rotate(-12)"><rect width="77" height="77" rx="22" fill="#7460ee"/><path fill="white" d="M31 21Q26 18 26 25V53Q26 60 32 57L57 42Q62 39 57 36Z"/></g>
+<g transform="translate(387 353) rotate(12)"><rect width="82" height="82" rx="23" fill="#fff"/><path fill="#684be2" d="M32 24 62 17V53a10 8 0 1 1-6-7V30L38 34V58a10 8 0 1 1-6-7Z"/></g></g>
+<path fill="var(--accent)" d="M447 114q0 19 18 20-18 1-18 20-1-19-19-20 18-1 19-20M47 383q0 12 12 13-12 1-12 13-1-12-13-13 12-1 13-13"/>
+</svg></div></div>
+<section id="funciones"><div class="wrap">
+<div class="label">Funciones</div><h2>De la captura al montaje</h2>
+<div class="grid">
+<article><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#folder"/></svg><h3>Un lugar para cada archivo</h3><p>Imágenes, Vídeos y Audios tienen sus propios álbumes y subcarpetas. Crea un álbum cuando lo necesites.</p></article>
+<article><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="3"/><path d="M15 5V3H3v12h2m6-1 3 3 4-5"/></svg><h3>Selección múltiple</h3><p>Selecciona varios archivos para moverlos o copiarlos a cualquier álbum en cualquier momento. También puedes compartirlos o eliminarlos juntos.</p></article>
+<article><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 2v16h16M2 6h16v16M10 14 21 3"/></svg><h3>Edición de imágenes</h3><p>Recorta libremente o con proporciones fijas, gira y voltea. Ajusta el brillo, el contraste y la saturación. Puedes deshacer los cambios.</p></article>
+<article><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="m4 15 12-12 5 5L9 20l-7 2Zm9-9 5 5"/></svg><h3>Texto y dibujo</h3><p>Dibuja a mano alzada sobre fotos y vídeos. En tus fotos, elige el color y el grosor del trazo, y personaliza el color, el tamaño y el fondo del texto.</p></article>
+<article><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="5" width="14" height="14" rx="3"/><path d="m16 10 6-4v12l-6-4Z"/></svg><h3>Montaje de vídeo</h3><p>Marca el inicio y el final, recorta el encuadre, gira o silencia el vídeo. Añade texto y dibujos, o une dos o más vídeos en uno.</p></article>
+<article><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 1 0 10 10M12 6v6l4 2m0-11 5 5m0-5v5h-5"/></svg><h3>Sin límite de tamaño</h3><p>Edita vídeos de más de una hora. Media3 procesa los datos en streaming con aceleración por hardware. La exportación sigue en segundo plano y una notificación muestra el progreso.</p></article>
+</div></div></section>
+<section id="formatos"><div class="wrap split"><div><div class="label">Formatos</div><h2>Reproduce casi cualquier formato</h2><p>Abre tus imágenes y escucha música o reproduce vídeos con el reproductor integrado.</p></div>
+<div class="formats"><h3>Imágenes</h3><p><span>JPG</span><span>PNG</span><span>WebP</span><span>GIF</span><span>HEIF/HEIC</span><span>AVIF</span><span>BMP</span></p>
+<h3>Vídeos</h3><p><span>MP4</span><span>MKV</span><span>WebM</span><span>MOV</span><span>3GP</span></p>
+<h3>Audios</h3><p><span>MP3</span><span>FLAC</span><span>OGG</span><span>WAV</span><span>AAC</span><span>M4A</span><span>OPUS</span></p></div></div></section>
+<section id="instalar"><div class="wrap split"><div><div class="label">Android 7.0 o superior</div><h2>Instala Galería Pro</h2>
+<a class="cta" href="galeria-pro.apk" download><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><use href="#download"/></svg>Descargar APK</a></div>
+<ol><li><strong>Descarga y abre el APK</strong> desde la carpeta Descargas de tu teléfono.</li>
+<li>Si Android lo solicita, permite la <strong>instalación desde orígenes desconocidos</strong> para el navegador o gestor de archivos que uses. Pulsa «Instalar». Después puedes desactivar ese permiso.</li>
+<li>Abre Galería Pro y concede los permisos de contenido multimedia. Para mover o copiar archivos entre álbumes, activa <strong>«Acceso a todos los archivos»</strong> si Android lo solicita.</li></ol></div></section>
+<section id="faq"><div class="wrap split"><div><div class="label">Ayuda</div><h2>Preguntas frecuentes</h2></div>
+<div><details><summary>¿Necesito conexión a Internet?</summary><p>No. Una vez instalada, Galería Pro funciona sin conexión. Tus archivos se procesan en el dispositivo, sin anuncios ni rastreo.</p></details>
+<details><summary>¿Puedo cambiar entre modo claro y oscuro?</summary><p>Sí. Galería Pro ofrece ambos modos. En esta página, el botón de la parte superior permite cambiar el tema y guardar tu elección en el navegador.</p></details>
+<details><summary>¿Qué ocurre si salgo durante una exportación?</summary><p>Puedes cambiar de aplicación. La exportación continúa en segundo plano y puedes consultar el progreso en las notificaciones de Android.</p></details>
+<details><summary>¿Por qué algunos vídeos no se reproducen?</summary><p>Dos archivos con la misma extensión pueden usar códecs distintos. La compatibilidad también depende de la versión de Android y de los decodificadores del dispositivo.</p></details></div></div></section>
+</main>
+<footer><div class="wrap bar"><span>Galería Pro para Android</span><a href="https://github.com/melvinfranco99/galeria-pro">Ver proyecto en GitHub ↗</a></div></footer>
+<script>
+const toggle=document.getElementById('theme');
+function syncButton(){
+ toggle.setAttribute('aria-pressed',String(document.documentElement.dataset.theme==='dark'));
+}
+toggle.addEventListener('click',()=>{
+ preference=document.documentElement.dataset.theme==='dark'?'light':'dark';
+ applyTheme();
+ syncButton();
+ try{localStorage.setItem('tema',preference)}catch{}
+});
+systemTheme.addEventListener('change',syncButton);
+syncButton();
+</script>
+</body>
+</html>

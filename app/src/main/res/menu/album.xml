@@ -1,0 +1,7 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item android:id="@+id/m_select" android:icon="@drawable/ic_select_all" android:title="Seleccionar" app:showAsAction="ifRoom"/>
+    <item android:id="@+id/m_merge_pick" android:icon="@drawable/ic_merge" android:title="Unir vídeos" app:showAsAction="ifRoom"/>
+    <item android:id="@+id/m_sort" android:icon="@drawable/ic_sort" android:title="Ordenar" app:showAsAction="ifRoom"/>
+    <item android:id="@+id/m_grid" android:title="Tamaño de cuadrícula" app:showAsAction="never"/>
+    <item android:id="@+id/m_play_all" android:title="Reproducir todo" app:showAsAction="never"/>
+</menu>

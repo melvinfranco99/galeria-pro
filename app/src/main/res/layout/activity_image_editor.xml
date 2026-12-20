@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:orientation="vertical" android:background="@color/bg">
+    <com.google.android.material.appbar.MaterialToolbar android:id="@+id/toolbar"
+        android:layout_width="match_parent" android:layout_height="?attr/actionBarSize"
+        android:background="@color/bg" app:title="Editar imagen" app:titleTextColor="@color/text"
+        app:navigationIcon="@drawable/ic_close"/>
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1"
+        android:background="#111114">
+        <com.melvin.galeria.EditCanvasView android:id="@+id/canvas"
+            android:layout_width="match_parent" android:layout_height="match_parent"/>
+        <com.google.android.material.progressindicator.CircularProgressIndicator android:id="@+id/loading"
+            android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_gravity="center"
+            android:indeterminate="true"/>
+        <TextView android:id="@+id/hint" android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="top|center_horizontal" android:layout_marginTop="8dp"
+            android:background="#99000000" android:paddingHorizontal="10dp" android:paddingVertical="4dp"
+            android:textColor="#FFFFFF" android:textSize="12sp" android:visibility="gone"/>
+    </FrameLayout>
+    <FrameLayout android:id="@+id/panel" android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@color/surface" android:animateLayoutChanges="true"/>
+    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:background="@color/surface" android:scrollbars="none" android:fillViewport="true">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center">
+        <com.google.android.material.button.MaterialButtonToggleGroup android:id="@+id/tools"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:paddingVertical="4dp"
+            app:singleSelection="true">
+            <com.google.android.material.button.MaterialButton android:id="@+id/tCrop" style="@style/EdTool" android:text="Recortar" app:icon="@drawable/ic_crop"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/tRotate" style="@style/EdTool" android:text="Rotar" app:icon="@drawable/ic_rotate"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/tDraw" style="@style/EdTool" android:text="Dibujar" app:icon="@drawable/ic_brush"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/tText" style="@style/EdTool" android:text="Texto" app:icon="@drawable/ic_text"/>
+            <com.google.android.material.button.MaterialButton android:id="@+id/tAdjust" style="@style/EdTool" android:text="Ajustes" app:icon="@drawable/ic_tune"/>
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+        </LinearLayout>
+    </HorizontalScrollView>
+</LinearLayout>

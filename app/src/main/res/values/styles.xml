@@ -1,0 +1,28 @@
+<resources>
+    <style name="Round16"><item name="cornerFamily">rounded</item><item name="cornerSize">16dp</item></style>
+    <style name="Round6"><item name="cornerFamily">rounded</item><item name="cornerSize">6dp</item></style>
+    <style name="ToolBtn" parent="Widget.Material3.Button.TextButton">
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="iconTint">#FFFFFF</item>
+        <item name="iconGravity">top</item>
+        <item name="iconPadding">2dp</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:minWidth">64dp</item>
+        <item name="android:paddingStart">6dp</item>
+        <item name="android:paddingEnd">6dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+    </style>
+    <style name="EdTool" parent="Widget.Material3.Button.TextButton">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:textColor">@color/text</item>
+        <item name="iconTint">@color/text</item>
+        <item name="iconGravity">top</item>
+        <item name="android:textSize">11sp</item>
+        <item name="android:minWidth">72dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="backgroundTint">@color/tool_bg</item>
+    </style>
+</resources>

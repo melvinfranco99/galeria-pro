@@ -1,0 +1,10 @@
+<resources>
+    <color name="accent">#A29BFE</color>
+    <color name="accent_dark">#8E84FF</color>
+    <color name="bg">#0F0F14</color>
+    <color name="surface">#1A1A22</color>
+    <color name="text">#EDEDF3</color>
+    <color name="text2">#A4A4B4</color>
+    <color name="divider">#26FFFFFF</color>
+    <color name="select">#66A29BFE</color>
+</resources>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/row" android:layout_width="match_parent" android:layout_height="wrap_content"
+    android:orientation="horizontal" android:gravity="center_vertical"
+    android:paddingHorizontal="12dp" android:paddingVertical="8dp"
+    android:background="?attr/selectableItemBackground">
+    <FrameLayout android:layout_width="52dp" android:layout_height="52dp" android:background="@drawable/round_surface">
+        <ImageView android:id="@+id/placeholder" android:layout_width="26dp" android:layout_height="26dp"
+            android:layout_gravity="center" android:src="@drawable/ic_audio" app:tint="@color/accent"/>
+        <com.google.android.material.imageview.ShapeableImageView android:id="@+id/img"
+            android:layout_width="match_parent" android:layout_height="match_parent"
+            android:scaleType="centerCrop" app:shapeAppearanceOverlay="@style/Round6"/>
+        <ImageView android:id="@+id/check" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:padding="12dp" android:src="@drawable/ic_check" android:background="@drawable/circle_accent"
+            app:tint="#FFFFFF" android:visibility="gone"/>
+    </FrameLayout>
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+        android:orientation="vertical" android:paddingHorizontal="14dp">
+        <TextView android:id="@+id/name" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text" android:textSize="15sp" android:singleLine="true" android:ellipsize="end"/>
+        <TextView android:id="@+id/sub" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/text2" android:textSize="12sp" android:singleLine="true" android:ellipsize="end"/>
+    </LinearLayout>
+    <TextView android:id="@+id/dur" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:textColor="@color/text2" android:textSize="12sp"/>
+</LinearLayout>

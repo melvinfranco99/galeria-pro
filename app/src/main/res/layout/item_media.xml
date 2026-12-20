@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.melvin.galeria.SquareFrame xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="1.5dp">
+    <com.google.android.material.imageview.ShapeableImageView android:id="@+id/img"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:scaleType="centerCrop" android:background="@color/surface"
+        app:shapeAppearanceOverlay="@style/Round6"/>
+    <TextView android:id="@+id/dur" android:layout_width="wrap_content" android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end" android:layout_margin="5dp" android:background="#99000000"
+        android:paddingHorizontal="5dp" android:paddingVertical="1dp" android:textColor="#FFFFFF" android:textSize="11sp"
+        android:visibility="gone"/>
+    <View android:id="@+id/sel" android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="@color/select" android:visibility="gone"/>
+    <ImageView android:id="@+id/check" android:layout_width="26dp" android:layout_height="26dp"
+        android:layout_gravity="top|end" android:layout_margin="6dp" android:padding="3dp"
+        android:src="@drawable/ic_check" android:background="@drawable/circle_accent" app:tint="#FFFFFF" android:visibility="gone"/>
+</com.melvin.galeria.SquareFrame>
