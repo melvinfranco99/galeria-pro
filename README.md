@@ -11,6 +11,7 @@ App de galería para Android (7.0+) con editor de fotos y de vídeo. Sin anuncio
 - **Editor de imágenes:** recorte libre o con proporción, rotar y voltear, dibujo (pincel, resaltador, borrar trazos, color y grosor), textos (color, tamaño, fondo, giro, mover o pellizcar para escalar), brillo, contraste, saturación, calidez y filtros, deshacer, guardar como copia o sobrescribir.
 - **Editor de vídeo (Media3 Transformer):** cortar en tiempo, recortar la imagen, rotar o aplicar espejo, texto y dibujo encima, silenciar, cambiar la velocidad, elegir resolución y **unir dos o más vídeos** (reordenar, duplicar, añadir desde la galería o desde archivos).
 - Funciona sin límite de tamaño. Los vídeos se procesan en streaming con aceleración por hardware y se exportan en un servicio en primer plano con notificación de progreso. Cuando no hay efectos de imagen y los formatos coinciden, cortar o unir se hace sin recodificar.
+- **Ocultar temporalmente** álbumes (mantener pulsado) o fotos y vídeos (selección › Ocultar, o desde el visor). Los archivos no se tocan. En ⋮ › Elementos ocultos se desocultan uno a uno o con **Desocultar todo**. *(v1.1)*
 - Tema claro, oscuro o el del sistema.
 
 ## Compilar

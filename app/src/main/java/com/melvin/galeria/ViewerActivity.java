@@ -52,7 +52,17 @@ public class ViewerActivity extends AppCompatActivity {
         toolbar.setNavigationOnClickListener(v -> finish());
         toolbar.getMenu().add(0, 1, 0, "Información").setIcon(R.drawable.ic_info).setShowAsAction(1);
         toolbar.getMenu().findItem(1).getIcon().setTint(Color.WHITE);
-        toolbar.setOnMenuItemClickListener(it -> { info(); return true; });
+        toolbar.getMenu().add(0, 2, 0, "Ocultar");
+        toolbar.setOverflowIcon(androidx.core.content.ContextCompat.getDrawable(this, R.drawable.ic_more));
+        toolbar.setOnMenuItemClickListener(it -> {
+            if (it.getItemId() == 2) {
+                Hidden.hideFiles(this, Collections.singletonList(cur()));
+                Session.dirty = true;
+                FileOps.toast(this, "Oculto. Desocúltalo en ⋮ › Elementos ocultos (pantalla principal)");
+                removeCurrent();
+            } else info();
+            return true;
+        });
         pager.setOffscreenPageLimit(1);
         pager.setAdapter(new PageAdapter());
         pager.setCurrentItem(Math.min(getIntent().getIntExtra("index", 0), items.size() - 1), false);

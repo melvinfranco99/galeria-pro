@@ -70,6 +70,7 @@ public class MainActivity extends AppCompatActivity {
         newAlbum.setIcon(R.drawable.ic_add);
         newAlbum.setShowAsAction(MenuItem.SHOW_AS_ACTION_ALWAYS);
         m.add(0, 3, 0, "Actualizar");
+        m.add(0, 5, 0, "Elementos ocultos…");
         m.add(0, 4, 0, "Acerca de");
         toolbar.setOnMenuItemClickListener(it -> {
             switch (it.getItemId()) {
@@ -85,9 +86,12 @@ public class MainActivity extends AppCompatActivity {
                     ThumbLoader.clear();
                     reload();
                     return true;
+                case 5:
+                    showHidden();
+                    return true;
                 case 4:
                     new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
-                            .setTitle("Galería Pro 1.0")
+                            .setTitle("Galería Pro 1.1")
                             .setMessage("Galería con álbumes de imágenes, vídeos y audios, editor de fotos y editor de vídeo (recorte, unión, texto y dibujo).\n\nSin anuncios ni conexión a Internet.")
                             .setPositiveButton("OK", null).show();
                     return true;
@@ -172,6 +176,62 @@ public class MainActivity extends AppCompatActivity {
         });
     }
 
+    private void albumMenu(Album a) {
+        if (a.folder.isEmpty()) { FileOps.toast(this, "El álbum «Todos» no se puede ocultar"); return; }
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this).setTitle(a.name)
+                .setItems(new String[]{"Ocultar álbum", "Abrir"}, (d, w) -> {
+                    if (w == 0) {
+                        Hidden.hideFolder(this, a.folder);
+                        FileOps.toast(this, "«" + a.name + "» oculto. Desocúltalo en ⋮ › Elementos ocultos");
+                        reload();
+                    } else {
+                        Intent i = new Intent(this, AlbumActivity.class);
+                        i.putExtra("type", type);
+                        i.putExtra("folder", a.folder);
+                        i.putExtra("name", a.name);
+                        startActivity(i);
+                    }
+                }).show();
+    }
+
+    /** Lista de álbumes y archivos ocultos, con opción de desocultar uno o todos. */
+    private void showHidden() {
+        java.util.List<String> folders = new java.util.ArrayList<>(Hidden.folders(this));
+        java.util.List<String> files = new java.util.ArrayList<>(Hidden.files(this));
+        java.util.Collections.sort(folders);
+        java.util.Collections.sort(files);
+        if (folders.isEmpty() && files.isEmpty()) {
+            new com.google.android.material.dialog.MaterialAlertDialogBuilder(this).setTitle("Elementos ocultos")
+                    .setMessage("No hay álbumes ni archivos ocultos.\n\nPara ocultar un álbum, mantenlo pulsado. Para ocultar fotos o vídeos, selecciónalos y usa ⋮ › Ocultar.")
+                    .setPositiveButton("OK", null).show();
+            return;
+        }
+        java.util.List<String> labels = new java.util.ArrayList<>();
+        for (String f : folders) labels.add("📁  " + new java.io.File(f).getName() + "   (" + MediaRepo.pretty(f) + ")");
+        for (String f : files) labels.add("🖼  " + new java.io.File(f).getName() + "   (" + MediaRepo.pretty(new java.io.File(f).getParent()) + ")");
+        boolean[] checked = new boolean[labels.size()];
+        new com.google.android.material.dialog.MaterialAlertDialogBuilder(this)
+                .setTitle("Ocultos: " + folders.size() + " álbumes · " + files.size() + " archivos")
+                .setMultiChoiceItems(labels.toArray(new String[0]), checked, (d, w, on) -> checked[w] = on)
+                .setPositiveButton("Desocultar todo", (d, w) -> {
+                    Hidden.unhideAll(this);
+                    FileOps.toast(this, "Todo vuelve a estar visible");
+                    reload();
+                })
+                .setNeutralButton("Desocultar marcados", (d, w) -> {
+                    int n = 0;
+                    for (int i = 0; i < checked.length; i++) {
+                        if (!checked[i]) continue;
+                        n++;
+                        if (i < folders.size()) Hidden.unhideFolder(this, folders.get(i));
+                        else Hidden.unhideFile(this, files.get(i - folders.size()));
+                    }
+                    FileOps.toast(this, n == 0 ? "No marcaste nada" : "Desocultados: " + n);
+                    reload();
+                })
+                .setNegativeButton("Cerrar", null).show();
+    }
+
     class AlbumAdapter extends RecyclerView.Adapter<AlbumAdapter.VH> {
         class VH extends RecyclerView.ViewHolder {
             ImageView img, ph;
@@ -197,6 +257,7 @@ public class MainActivity extends AppCompatActivity {
             h.ph.setImageResource(type == Media.IMAGE ? R.drawable.ic_image : type == Media.VIDEO ? R.drawable.ic_video : R.drawable.ic_audio);
             Media c = a.cover();
             if (c != null) ThumbLoader.load(MainActivity.this, c, h.img, 360);
+            h.itemView.setOnLongClickListener(v -> { albumMenu(a); return true; });
             h.itemView.setOnClickListener(v -> {
                 Intent i = new Intent(MainActivity.this, AlbumActivity.class);
                 i.putExtra("type", type);

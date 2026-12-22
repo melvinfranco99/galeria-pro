@@ -113,6 +113,12 @@ public final class MediaRepo {
         } catch (Exception e) {
             e.printStackTrace();
         }
+        java.util.Set<String> hf = Hidden.folders(ctx), hi = Hidden.files(ctx);
+        if (!hf.isEmpty() || !hi.isEmpty()) {
+            List<Media> vis = new ArrayList<>(out.size());
+            for (Media m : out) if (!Hidden.isHidden(m, hf, hi)) vis.add(m);
+            out = vis;
+        }
         synchronized (MediaRepo.class) { cache.put(type, out); }
         return out;
     }

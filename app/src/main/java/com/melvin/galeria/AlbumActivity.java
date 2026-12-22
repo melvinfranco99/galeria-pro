@@ -128,6 +128,7 @@ public class AlbumActivity extends AppCompatActivity {
             toolbar.getMenu().findItem(R.id.m_merge_pick).setVisible(type == Media.VIDEO);
             toolbar.getMenu().findItem(R.id.m_grid).setVisible(type != Media.AUDIO);
             toolbar.getMenu().findItem(R.id.m_play_all).setVisible(type == Media.AUDIO);
+            toolbar.getMenu().findItem(R.id.m_hide_album).setVisible(!folder.isEmpty());
         }
     }
 
@@ -179,6 +180,18 @@ public class AlbumActivity extends AppCompatActivity {
                         exitSelection();
                         load(true);
                     }));
+        } else if (id == R.id.s_hide) {
+            List<Media> sel = selection();
+            if (sel.isEmpty()) return;
+            Hidden.hideFiles(this, sel);
+            FileOps.toast(this, "Ocultados: " + sel.size() + ". Desocúltalos en ⋮ › Elementos ocultos (pantalla principal)");
+            exitSelection();
+            load(true);
+        } else if (id == R.id.m_hide_album) {
+            if (folder.isEmpty()) { FileOps.toast(this, "El álbum «Todos» no se puede ocultar"); return; }
+            Hidden.hideFolder(this, folder);
+            FileOps.toast(this, "Álbum oculto. Desocúltalo en ⋮ › Elementos ocultos");
+            finish();
         } else if (id == R.id.s_share) {
             FileOps.share(this, selection());
         } else if (id == R.id.s_delete) {

@@ -4,5 +4,6 @@
     <item android:id="@+id/s_share" android:icon="@drawable/ic_share" android:title="Compartir" app:showAsAction="ifRoom"/>
     <item android:id="@+id/s_delete" android:icon="@drawable/ic_delete" android:title="Eliminar" app:showAsAction="ifRoom"/>
     <item android:id="@+id/s_merge" android:icon="@drawable/ic_merge" android:title="Unir vídeos seleccionados" app:showAsAction="never"/>
+    <item android:id="@+id/s_hide" android:title="Ocultar" app:showAsAction="never"/>
     <item android:id="@+id/s_all" android:title="Seleccionar todo" app:showAsAction="never"/>
 </menu>
